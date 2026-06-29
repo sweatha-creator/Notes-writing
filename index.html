@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="pink" data-scheme="light" data-font-family="fredoka">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blank canva 🦄</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@300..700&family=Comfortaa:wght@300..700&family=Share+Tech+Mono&family=Caveat:wght@400..700&family=Pacifico&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;600;800&family=Merriweather:ital,wght@0,300;1,300&family=Poppins:wght@300;500;700&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --radius-md: 18px;
+            --radius-lg: 26px;
+            --transition-smooth: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-sm: 0 10px 30px rgba(0,0,0,0.02);
+            --font-fredoka: "Fredoka", sans-serif;
+            --font-quicksand: "Quicksand", sans-serif;
+            --font-comfortaa: "Comfortaa", sans-serif;
+            --font-mono: "Share Tech Mono", monospace;
+            --font-caveat: "Caveat", cursive;
+            --font-pacifico: "Pacifico", cursive;
+            --font-playfair: "Playfair Display", serif;
+            --font-montserrat: "Montserrat", sans-serif;
+            --font-merriweather: "Merriweather", serif;
+            --font-poppins: "Poppins", sans-serif;
+            --font-sacramento: "Sacramento", cursive;
+        }
+
+        /* --- 18 LITE PASTEL THEMES MATRIX WITH COMPATIBLE THEME-BASED DARK MODES --- */
+        [data-scheme="light"][data-theme="pink"] { --bg-main: linear-gradient(135deg, #fff5f7 0%, #ffe3e8 100%); --bg-surface: #ffffff; --border-color: #ffb6c1; --primary: #ff4d8d; --text-main: #4a2834; --text-muted: #718096; --accent-bg: #ffeef2; }
+        [data-scheme="dark"][data-theme="pink"] { --bg-main: linear-gradient(135deg, #2d161d 0%, #1a0a0f 100%); --bg-surface: #251218; --border-color: #5c2035; --primary: #ff66a3; --text-main: #ffe6ee; --text-muted: #b38695; --accent-bg: #381923; }
+
+        [data-scheme="light"][data-theme="mint"] { --bg-main: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); --bg-surface: #ffffff; --border-color: #bbf7d0; --primary: #16a34a; --text-main: #14532d; --text-muted: #4b5563; --accent-bg: #f0fdf4; }
+        [data-scheme="dark"][data-theme="mint"] { --bg-main: linear-gradient(135deg, #092112 0%, #030f07 100%); --bg-surface: #0d2918; --border-color: #1b4d2c; --primary: #22c55e; --text-main: #e8f7ed; --text-muted: #8cbd9e; --accent-bg: #11361f; }
+
+        [data-scheme="light"][data-theme="blue"] { --bg-main: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); --bg-surface: #ffffff; --border-color: #bae6fd; --primary: #0284c7; --text-main: #0c4a6e; --text-muted: #475569; --accent-bg: #f0f9ff; }
+        [data-scheme="dark"][data-theme="blue"] { --bg-main: linear-gradient(135deg, #082f49 0%, #031e30 100%); --bg-surface: #0c3e61; --border-color: #155e75; --primary: #38bdf8; --text-main: #e0f2fe; --text-muted: #7dd3fc; --accent-bg: #0e4e75; }
+
+        [data-scheme="light"][data-theme="lavender"] { --bg-main: linear-gradient(135deg, #faf5ff 0%, #f3e8ff 100%); --bg-surface: #ffffff; --border-color: #e9d5ff; --primary: #9333ea; --text-main: #581c87; --text-muted: #6b21a8; --accent-bg: #faf5ff; }
+        [data-scheme="dark"][data-theme="lavender"] { --bg-main: linear-gradient(135deg, #2e104a 0%, #1c0530 100%); --bg-surface: #3b135c; --border-color: #581c87; --primary: #c084fc; --text-main: #f3e8ff; --text-muted: #d8b4fe; --accent-bg: #4a1973; }
+
+        [data-scheme="light"][data-theme="peach"] { --bg-main: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); --bg-surface: #ffffff; --border-color: #fed7aa; --primary: #ea580c; --text-main: #7c2d12; --text-muted: #9a3412; --accent-bg: #fff7ed; }
+        [data-scheme="dark"][data-theme="peach"] { --bg-main: linear-gradient(135deg, #431407 0%, #270b03 100%); --bg-surface: #541c0c; --border-color: #7c2d12; --primary: #fb923c; --text-main: #ffedd5; --text-muted: #fdba74; --accent-bg: #692410; }
+
+        [data-scheme="light"][data-theme="cyan"] { --bg-main: linear-gradient(135deg, #ecfeff 0%, #cffafe 100%); --bg-surface: #ffffff; --border-color: #a5f3fc; --primary: #0891b2; --text-main: #164e63; --text-muted: #0e7490; --accent-bg: #ecfeff; }
+        [data-scheme="dark"][data-theme="cyan"] { --bg-main: linear-gradient(135deg, #083344 0%, #021e2b 100%); --bg-surface: #0e445c; --border-color: #155e75; --primary: #22d3ee; --text-main: #ecfeff; --text-muted: #67e8f9; --accent-bg: #115573; }
+
+        [data-scheme="light"][data-theme="yellow"] { --bg-main: linear-gradient(135deg, #fefce8 0%, #fef08a 100%); --bg-surface: #ffffff; --border-color: #fef08a; --primary: #ca8a04; --text-main: #713f12; --text-muted: #854d0e; --accent-bg: #fefce8; }
+        [data-scheme="dark"][data-theme="yellow"] { --bg-main: linear-gradient(135deg, #422006 0%, #261203 100%); --bg-surface: #542908; --border-color: #713f12; --primary: #facc15; --text-main: #fefce8; --text-muted: #fde047; --accent-bg: #66320a; }
+
+        [data-scheme="light"][data-theme="beige"] { --bg-main: linear-gradient(135deg, #fdf8f5 0%, #f5ebe6 100%); --bg-surface: #ffffff; --border-color: #e6d5cc; --primary: #8c624e; --text-main: #4d3327; --text-muted: #664638; --accent-bg: #fdf8f5; }
+        [data-scheme="dark"][data-theme="beige"] { --bg-main: linear-gradient(135deg, #271913 0%, #180f0b 100%); --bg-surface: #33221a; --border-color: #4d3327; --primary: #b58d7c; --text-main: #f5ebe6; --text-muted: #d9c3b8; --accent-bg: #3d291f; }
+
+        [data-scheme="light"][data-theme="rosewater"] { --bg-main: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%); --bg-surface: #ffffff; --border-color: #fda4af; --primary: #e11d48; --text-main: #4c0519; --text-muted: #9f1239; --accent-bg: #fff1f2; }
+        [data-scheme="dark"][data-theme="rosewater"] { --bg-main: linear-gradient(135deg, #4c0519 0%, #2b000b 100%); --bg-surface: #5e0c25; --border-color: #880e2f; --primary: #fb7185; --text-main: #ffe4e6; --text-muted: #f43f5e; --accent-bg: #731030; }
+
+        [data-scheme="light"][data-theme="apricot"] { --bg-main: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); --bg-surface: #ffffff; --border-color: #fdba74; --primary: #d97706; --text-main: #451a03; --text-muted: #b45309; --accent-bg: #fff7ed; }
+        [data-scheme="dark"][data-theme="apricot"] { --bg-main: linear-gradient(135deg, #451a03 0%, #240c00 100%); --bg-surface: #592405; --border-color: #78350f; --primary: #fbbf24; --text-main: #ffedd5; --text-muted: #fcd34d; --accent-bg: #6e2e07; }
+
+        [data-scheme="light"][data-theme="matcha"] { --bg-main: linear-gradient(135deg, #f7fee7 0%, #ecfccb 100%); --bg-surface: #ffffff; --border-color: #bef264; --primary: #65a30d; --text-main: #1a2e05; --text-muted: #4d7c0f; --accent-bg: #f7fee7; }
+        [data-scheme="dark"][data-theme="matcha"] { --bg-main: linear-gradient(135deg, #1a2e05 0%, #0d1a01 100%); --bg-surface: #274209; --border-color: #3f6212; --primary: #a3e635; --text-main: #ecfccb; --text-muted: #bef264; --accent-bg: #32540c; }
+
+        [data-scheme="light"][data-theme="sage"] { --bg-main: linear-gradient(135deg, #f0fdf4 0%, #e1f5fe 100%); --bg-surface: #ffffff; --border-color: #a7f3d0; --primary: #059669; --text-main: #064e3b; --text-muted: #047857; --accent-bg: #f0fdf4; }
+        [data-scheme="dark"][data-theme="sage"] { --bg-main: linear-gradient(135deg, #064e3b 0%, #02261c 100%); --bg-surface: #0c634b; --border-color: #065f46; --primary: #34d399; --text-main: #e1f5fe; --text-muted: #6ee7b7; --accent-bg: #10755a; }
+
+        [data-scheme="light"][data-theme="tealwater"] { --bg-main: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%); --bg-surface: #ffffff; --border-color: #99f6e4; --primary: #0d9488; --text-main: #115e59; --text-muted: #0f766e; --accent-bg: #f0fdfa; }
+        [data-scheme="dark"][data-theme="tealwater"] { --bg-main: linear-gradient(135deg, #115e59 0%, #073330 100%); --bg-surface: #177a73; --border-color: #115e59; --primary: #2dd4bf; --text-main: #ccfbf1; --text-muted: #5eead4; --accent-bg: #1a8c84; }
+
+        [data-scheme="light"][data-theme="sky"] { --bg-main: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); --bg-surface: #ffffff; --border-color: #93c5fd; --primary: #2563eb; --text-main: #1e3a8a; --text-muted: #1d4ed8; --accent-bg: #f0f9ff; }
+        [data-scheme="dark"][data-theme="sky"] { --bg-main: linear-gradient(135deg, #1e3a8a 0%, #0f1e4a 100%); --bg-surface: #294eb3; --border-color: #1e40af; --primary: #60a5fa; --text-main: #e0f2fe; --text-muted: #93c5fd; --accent-bg: #3059cc; }
+
+        [data-scheme="light"][data-theme="hydrangea"] { --bg-main: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); --bg-surface: #ffffff; --border-color: #a5b4fc; --primary: #4f46e5; --text-main: #1e1b4b; --text-muted: #4338ca; --accent-bg: #eef2ff; }
+        [data-scheme="dark"][data-theme="hydrangea"] { --bg-main: linear-gradient(135deg, #1e1b4b 0%, #0f0d2b 100%); --bg-surface: #2b2685; --border-color: #3730a3; --primary: #818cf8; --text-main: #e0e7ff; --text-muted: #a5b4fc; --accent-bg: #322ca1; }
+
+        [data-scheme="light"][data-theme="orchid"] { --bg-main: linear-gradient(135deg, #fdf4ff 0%, #fae8ff 100%); --bg-surface: #ffffff; --border-color: #f0abfc; --primary: #c084fc; --text-main: #3b0764; --text-muted: #a855f7; --accent-bg: #fdf4ff; }
+        [data-scheme="dark"][data-theme="orchid"] { --bg-main: linear-gradient(135deg, #3b0764 0%, #1f0236 100%); --bg-surface: #53118a; --border-color: #6b21a8; --primary: #e879f9; --text-main: #fae8ff; --text-muted: #f0abfc; --accent-bg: #5f159c; }
+
+        [data-scheme="light"][data-theme="cottoncandy"] { --bg-main: linear-gradient(135deg, #fff5f7 0%, #e0f2fe 100%); --bg-surface: #ffffff; --border-color: #fbcfe8; --primary: #ec4899; --text-main: #500730; --text-muted: #db2777; --accent-bg: #fff5f7; }
+        [data-scheme="dark"][data-theme="cottoncandy"] { --bg-main: linear-gradient(135deg, #4a0422 0%, #24010f 100%); --bg-surface: #610c32; --border-color: #9d174d; --primary: #f472b6; --text-main: #fbcfe8; --text-muted: #f472b6; --accent-bg: #6e113a; }
+
+        [data-scheme="light"][data-theme="mistypurple"] { --bg-main: linear-gradient(135deg, #faf5ff 0%, #e0f2fe 100%); --bg-surface: #ffffff; --border-color: #cbd5e1; --primary: #64748b; --text-main: #0f172a; --text-muted: #475569; --accent-bg: #faf5ff; }
+        [data-scheme="dark"][data-theme="mistypurple"] { --bg-main: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); --bg-surface: #334155; --border-color: #475569; --primary: #94a3b8; --text-main: #f8fafc; --text-muted: #cbd5e1; --accent-bg: #3e4e63; }
+
+        [data-font-family="fredoka"] { --font-main: var(--font-fredoka); }
+        [data-font-family="quicksand"] { --font-main: var(--font-quicksand); }
+        [data-font-family="comfortaa"] { --font-main: var(--font-comfortaa); }
+        [data-font-family="monospace"] { --font-main: var(--font-mono); }
+        [data-font-family="caveat"] { --font-main: var(--font-caveat); }
+        [data-font-family="pacifico"] { --font-main: var(--font-pacifico); }
+        [data-font-family="playfair"] { --font-main: var(--font-playfair); }
+        [data-font-family="montserrat"] { --font-main: var(--font-montserrat); }
+        [data-font-family="merriweather"] { --font-main: var(--font-merriweather); }
+        [data-font-family="poppins"] { --font-main: var(--font-poppins); }
+        [data-font-family="sacramento"] { --font-main: var(--font-sacramento); }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: var(--font-main); background: var(--bg-main); color: var(--text-main);
+            min-height: 100vh; transition: background var(--transition-smooth), color var(--transition-smooth); padding-bottom: 5rem;
+        }
+
+        .app-bar { display: flex; align-items: center; justify-content: space-between; padding: 1.5rem 1.5rem 0.5rem 1.5rem; max-width: 550px; margin: 0 auto; }
+        .app-bar-title { font-size: 1.6rem; font-weight: 700; color: var(--primary); }
+
+        .circle-action-btn {
+            width: 44px; height: 44px; border-radius: 50%; background: var(--bg-surface);
+            display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+            box-shadow: var(--shadow-sm); border: 1.5px solid var(--border-color); color: var(--primary); transition: transform 0.2s;
+        }
+        .circle-action-btn svg { width: 22px; height: 22px; fill: currentColor; }
+
+        .diary-stage-box { display: flex; justify-content: center; align-items: center; margin: 0.5rem auto 1.5rem auto; width: 100%; max-width: 200px; height: 95px; }
+        .pen-float { animation: penWrite 2.2s infinite ease-in-out; transform-origin: 110px 50px; }
+        @keyframes penWrite { 0%, 100% { transform: translate(0, 0) rotate(0deg); } 50% { transform: translate(-4px, -3px) rotate(-8deg); } }
+
+        .vault-container-card { background-color: var(--bg-surface); border: 2px solid var(--border-color); border-radius: var(--radius-lg); padding: 1.75rem; max-width: 500px; margin: 1.5rem auto; box-shadow: var(--shadow-sm); }
+        .card-section-title { font-size: 1.1rem; font-weight: 700; color: var(--primary); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.6rem; }
+
+        .input-element-box { width: 100%; background-color: var(--bg-surface); border: 2px solid var(--border-color); border-radius: var(--radius-md); padding: 0.95rem 1.3rem; margin-bottom: 1.25rem; color: var(--text-main); font-family: inherit; font-size: 0.95rem; outline: none; transition: border-color 0.2s; }
+        .input-element-box:focus { border-color: var(--primary); }
+        textarea.input-element-box { min-height: 110px; resize: none; overflow-y: hidden; line-height: 1.5; }
+
+        .format-toolbar { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; background: var(--accent-bg); padding: 0.5rem; border-radius: 14px; border: 1px solid var(--border-color); }
+        .format-tool-btn { flex: 1; padding: 0.5rem; border: none; background: transparent; color: var(--text-main); font-family: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer; border-radius: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .format-tool-btn.active { background: var(--bg-surface); color: var(--primary); box-shadow: var(--shadow-sm); }
+
+        .magic-pill-btn { width: 100%; padding: 0.95rem; border-radius: var(--radius-md); background-color: var(--primary); color: #ffffff; font-weight: 700; font-size: 0.95rem; border: none; cursor: pointer; text-align: center; }
+
+        .filter-tabs-row { display: flex; gap: 0.6rem; margin-bottom: 0.25rem; }
+        .tab-chip { padding: 0.5rem 1rem; border-radius: 14px; font-size: 0.85rem; font-weight: 600; border: 1.5px solid var(--border-color); background: var(--bg-surface); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+        .tab-chip.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .secured-log-item { border: 2px solid var(--border-color); border-radius: var(--radius-md); padding: 1.5rem; margin-bottom: 1.5rem; background-color: var(--bg-surface); transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.3s; }
+        .secured-log-item.pinned-active { border-color: var(--primary) !important; background-color: var(--accent-bg); }
+        .log-item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; gap: 0.5rem; }
+        .log-title-flex { font-weight: 700; font-size: 1.1rem; color: var(--text-main); }
+        .top-inline-actions { display: flex; gap: 0.5rem; }
+        
+        .inline-mini-btn { padding: 0.45rem 0.75rem; font-size: 0.8rem; font-weight: 600; border-radius: 12px; border: 1.5px solid var(--border-color); background: var(--bg-surface); color: var(--text-main); cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-family: inherit; }
+        .inline-mini-btn svg { width: 15px; height: 15px; fill: currentColor; }
+        .fav-active-color { border-color: var(--primary) !important; background: var(--accent-bg) !important; color: var(--primary) !important; }
+        .pin-active-color { border-color: var(--primary) !important; background: var(--accent-bg) !important; color: var(--primary) !important; }
+
+        .log-item-body { color: var(--text-muted); font-size: 0.98rem; white-space: pre-wrap; padding-top: 1rem; border-top: 1.5px dashed var(--border-color); margin-bottom: 1rem; line-height: 1.6; letter-spacing: 0.2px; }
+        .bottom-action-bar { display: flex; gap: 0.5rem; justify-content: flex-end; flex-wrap: wrap; }
+
+        .zoom-lightbox-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1.5rem; }
+        .zoom-lightbox-overlay.active { display: flex; }
+        .zoom-content-card { background: var(--bg-surface); border: 3px solid var(--border-color); padding: 2.25rem; border-radius: var(--radius-lg); width: 100%; max-width: 530px; }
+        .zoom-card-title { font-size: 1.6rem; font-weight: 700; color: var(--primary); margin-bottom: 1.25rem; }
+        .zoom-card-body { font-size: 1.2rem; line-height: 1.6; color: var(--text-main); white-space: pre-wrap; }
+
+        .overlay-shield { position: fixed; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; z-index: 990; opacity: 0; transition: opacity 0.2s; }
+        .overlay-shield.active { display: flex; opacity: 1; }
+        .popup-modal { background: var(--bg-surface); border: 3px solid var(--border-color); padding: 1.75rem; border-radius: var(--radius-lg); width: 90%; max-width: 400px; box-shadow: 0 15px 40px rgba(0,0,0,0.1); transform: scale(0.9); transition: transform 0.2s; }
+        .overlay-shield.active .popup-modal { transform: scale(1); }
+
+        .left-menu-drawer { position: fixed; top: 0; left: -320px; width: 300px; height: 100%; background-color: var(--bg-surface); box-shadow: 0 0 25px rgba(0,0,0,0.1); z-index: 999; display: flex; flex-direction: column; transition: transform var(--transition-smooth); padding: 1.5rem; border-right: 3px solid var(--border-color); overflow-y: auto; }
+        .left-menu-drawer.active { transform: translateX(320px); }
+        .settings-block { background: var(--accent-bg); padding: 1rem; border-radius: 16px; margin-bottom: 1.25rem; border: 1px solid var(--border-color); }
+        .settings-block-title { font-weight: 700; margin-bottom: 0.6rem; color: var(--primary); font-size: 0.8rem; text-transform: uppercase; }
+
+        .swatch-flex-grid { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+        .theme-swatch, .font-swatch { padding: 0.45rem 0.6rem; border-radius: 10px; font-size: 0.78rem; font-weight: 600; cursor: pointer; border: 1.5px solid var(--border-color); background: var(--bg-surface); color: var(--text-main); font-family: inherit; }
+        .theme-swatch.active, .font-swatch.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .pwd-toggle-container { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border-color); }
+        
+        .pwd-input-wrapper { display: none; position: relative; margin-top: 8px; width: 100%; }
+        .pwd-input-box { width: 100%; padding: 10px 40px 10px 12px; border-radius: 10px; border: 1.5px solid var(--border-color); background: var(--bg-surface); color: var(--text-main); font-family: inherit; outline: none; }
+        .pwd-eye-btn { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: transparent; border: none; cursor: pointer; color: var(--text-muted); display: flex; align-items: center; justify-content: center; }
+        .pwd-eye-btn svg { width: 20px; height: 20px; fill: currentColor; }
+        .pwd-ok-btn { margin-top: 8px; width: 100%; padding: 8px; border-radius: 10px; background-color: var(--primary); color: white; font-weight: 700; border: none; cursor: pointer; font-size: 0.85rem; display: none; }
+
+        .site-lock-overlay { position: fixed; inset: 0; background: var(--bg-main); z-index: 10000; display: none; flex-direction: column; align-items: center; justify-content: center; padding: 2rem; }
+        .site-lock-card { background: var(--bg-surface); border: 2px solid var(--border-color); padding: 2rem; border-radius: var(--radius-lg); text-align: center; max-width: 350px; width: 100%; box-shadow: var(--shadow-sm); }
+
+        /* THEME-BASED DYNAMIC TOAST SHIELD LAYER */
+        .save-success-toast { position: fixed; bottom: -100px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #ffffff; padding: 1rem 2rem; border-radius: 30px; font-weight: bold; border: 2px solid var(--border-color); box-shadow: 0 10px 25px rgba(0,0,0,0.1); transition: bottom 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); z-index: 9999; display: flex; align-items: center; gap: 8px; }
+        .save-success-toast.show-toast { bottom: 40px; }
+    </style>
+</head>
+<body>
+
+    <!-- LOCK SCREEN DECK GATE -->
+    <div class="site-lock-overlay" id="siteLockOverlay">
+        <div class="site-lock-card">
+            <h2 style="color:var(--primary); margin-bottom: 8px;">🔒 Vault Locked</h2>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-bottom:20px;">Enter password to unlock your blank canva space.</p>
+            <div style="position:relative; width:100%; margin-bottom:15px;">
+                <input type="password" id="gatekeeperPasswordInput" class="input-element-box" placeholder="Enter Site Password" style="margin-bottom:0; padding-right:40px;">
+                <button type="button" class="pwd-eye-btn" onclick="SecurityEngine.toggleGatekeeperVisibility()">
+                    <svg viewBox="0 0 24 24" id="gatekeeperEyeIcon"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                </button>
+            </div>
+            <button class="magic-pill-btn" onclick="SecurityEngine.unlockSite()">Unlock Canva</button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTROL PANEL SIDE DRAWER -->
+    <nav class="left-menu-drawer" id="sideMenuDrawer">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem;">
+            <h3 style="color:var(--primary); font-weight:700;">Vault Engine</h3>
+            <button class="circle-action-btn" id="closeDrawerBtn" style="width:34px; height:34px;">✕</button>
+        </div>
+        
+        <!-- AUDIO RETRO SOUND CONTROL SWITCH CONFIGURATION -->
+        <div class="settings-block">
+            <div class="settings-block-title">🔊 Retro Sound Audio</div>
+            <div class="pwd-toggle-container" style="border-top:none; margin-top:0; padding-top:0;">
+                <span style="font-size:0.85rem; font-weight:600; color:var(--text-main);">Typewriter Click</span>
+                <input type="checkbox" id="retroAudioStateCheckbox" checked onchange="AudioEngine.toggleAudioSystemState()">
+            </div>
+        </div>
+
+        <div class="settings-block">
+            <div class="settings-block-title">🎨 Pastel Canvas Themes (18)</div>
+            <div class="swatch-flex-grid">
+                <div class="theme-swatch" data-theme-opt="pink">Rose Pink</div>
+                <div class="theme-swatch" data-theme-opt="mint">Mint Green</div>
+                <div class="theme-swatch" data-theme-opt="blue">Soft Blue</div>
+                <div class="theme-swatch" data-theme-opt="lavender">Lavender</div>
+                <div class="theme-swatch" data-theme-opt="peach">Mild Peach</div>
+                <div class="theme-swatch" data-theme-opt="cyan">Soft Cyan</div>
+                <div class="theme-swatch" data-theme-opt="yellow">Bright Lemon</div>
+                <div class="theme-swatch" data-theme-opt="beige">Cream Beige</div>
+                <div class="theme-swatch" data-theme-opt="rosewater">Rosewater</div>
+                <div class="theme-swatch" data-theme-opt="apricot">Apricot</div>
+                <div class="theme-swatch" data-theme-opt="matcha">Matcha</div>
+                <div class="theme-swatch" data-theme-opt="sage">Sage</div>
+                <div class="theme-swatch" data-theme-opt="tealwater">Teal Water</div>
+                <div class="theme-swatch" data-theme-opt="sky">Sky Blue</div>
+                <div class="theme-swatch" data-theme-opt="hydrangea">Hydrangea</div>
+                <div class="theme-swatch" data-theme-opt="orchid">Orchid</div>
+                <div class="theme-swatch" data-theme-opt="cottoncandy">Cotton Candy</div>
+                <div class="theme-swatch" data-theme-opt="mistypurple">Misty Purple</div>
+            </div>
+        </div>
+
+        <div class="settings-block">
+            <div class="settings-block-title">🔤 Typographic Fonts (11)</div>
+            <div class="swatch-flex-grid">
+                <div class="font-swatch" data-font-opt="fredoka">Fredoka</div>
+                <div class="font-swatch" data-font-opt="quicksand">Quicksand</div>
+                <div class="font-swatch" data-font-opt="comfortaa">Comfortaa</div>
+                <div class="font-swatch" data-font-opt="monospace">Tech Mono</div>
+                <div class="font-swatch" data-font-opt="caveat">Caveat Style</div>
+                <div class="font-swatch" data-font-opt="pacifico">Pacifico Art</div>
+                <div class="font-swatch" data-font-opt="playfair">Playfair</div>
+                <div class="font-swatch" data-font-opt="montserrat">Montserrat</div>
+                <div class="font-swatch" data-font-opt="merriweather">Merriweather</div>
+                <div class="font-swatch" data-font-opt="poppins">Poppins</div>
+                <div class="font-swatch" data-font-opt="sacramento">Sacramento</div>
+            </div>
+        </div>
+        
+        <!-- PRIVACY MANAGEMENT AND EYE CONFIG ROW WITH INLINE OK TRIGGER -->
+        <div class="settings-block">
+            <div class="settings-block-title">🔒 Privacy Configuration</div>
+            <div class="pwd-toggle-container">
+                <span style="font-size:0.85rem; font-weight:600; color:var(--text-main);">Site Lock Screen</span>
+                <input type="checkbox" id="sitePasswordCheckbox" onchange="SecurityEngine.togglePasswordState()">
+            </div>
+            <div class="pwd-input-wrapper" id="pwdWrapperBlock">
+                <input type="password" id="sitePasswordConfigField" class="pwd-input-box" placeholder="Set Site Password">
+                <button type="button" class="pwd-eye-btn" onclick="SecurityEngine.toggleConfigPasswordVisibility()">
+                    <svg viewBox="0 0 24 24" id="configEyeIcon"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+                </button>
+            </div>
+            <button type="button" class="pwd-ok-btn" id="pwdApplyOkBtn" onclick="SecurityEngine.triggerPasswordCommit()">OK</button>
+        </div>
+    </nav>
+
+    <!-- MAIN HEADER ELEMENT -->
+    <header class="app-bar">
+        <button class="circle-action-btn" id="openDrawerBtn">
+            <svg viewBox="0 0 24 24"><path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/></svg>
+        </button>
+        <h1 class="app-bar-title" id="siteHeaderMainTitle">Blank canva</h1>
+        <button class="circle-action-btn" id="schemeToggleBtn">🌙</button>
+    </header>
+
+    <div class="diary-stage-box">
+        <svg viewBox="0 0 160 90" style="width:100%; height:100%;">
+            <rect x="35" y="15" width="55" height="65" rx="5" fill="var(--primary)" opacity="0.15" />
+            <rect x="40" y="10" width="55" height="65" rx="5" fill="var(--bg-surface)" stroke="var(--border-color)" stroke-width="2" />
+            <path d="M36 20 C32 20, 32 24, 41 24 M36 35 C32 35, 32 39, 41 39 M36 50 C32 50, 32 54, 41 54 M36 65 C32 65, 32 69, 41 69" stroke="var(--primary)" stroke-width="2" fill="none" />
+            <line x1="50" y1="25" x2="85" y2="25" stroke="var(--border-color)" stroke-dasharray="2 1" />
+            <line x1="50" y1="38" x2="85" y2="38" stroke="var(--border-color)" stroke-dasharray="2 1" />
+            <line x1="50" y1="51" x2="85" y2="51" stroke="var(--border-color)" stroke-dasharray="2 1" />
+            <line x1="50" y1="64" x2="85" y2="64" stroke="var(--border-color)" stroke-dasharray="2 1" />
+            <g class="pen-float">
+                <path d="M115 15 L125 25 L100 60 L90 62 L93 52 Z" fill="var(--primary)" stroke="var(--bg-surface)" stroke-width="1"/>
+                <path d="M90 62 L93 57 L95 60 Z" fill="#4a5568"/>
+                <circle cx="120" cy="20" r="1.5" fill="#ffd700" />
+            </g>
+        </svg>
+    </div>
+
+    <!-- INPUT VAULT ZONE -->
+    <main style="padding: 0 1rem;">
+        <section class="vault-container-card">
+            <div class="card-section-title">📝 Create a Secret Entry</div>
+            <form id="vaultInputForm" onsubmit="return false;">
+                <input type="hidden" id="entryTargetId">
+                <input type="text" id="entryTitleField" class="input-element-box" placeholder="Title (e.g., My Secret Wishlist)" onkeydown="AudioEngine.playTypewriterClick()">
+                
+                <div class="format-toolbar">
+                    <button type="button" class="format-tool-btn active" id="toolParaBtn" onclick="InputEngine.setFormat('para')">
+                        📝 Paragraph Mode
+                    </button>
+                    <button type="button" class="format-tool-btn" id="toolListBtn" onclick="InputEngine.setFormat('list')">
+                        🔢 Points Mode
+                    </button>
+                </div>
+
+                <textarea id="entryThoughtsField" class="input-element-box" placeholder="Type your thoughts here..." onkeydown="AudioEngine.playTypewriterClick()"></textarea>
+                <button type="button" class="magic-pill-btn" id="saveVaultBtn">Save to Vault</button>
+            </form>
+        </section>
+
+        <section class="vault-container-card">
+            <div class="card-section-title">🔍 Find an Entry</div>
+            <input type="text" id="searchFilterField" class="input-element-box" placeholder="Type title name to filter...">
+            <div class="filter-tabs-row">
+                <div class="tab-chip active" id="filterAllChip" onclick="Engine.setFilterMode('all')">All Secret Nodes</div>
+                <div class="tab-chip" id="filterFavChip" onclick="Engine.setFilterMode('fav')">My Favorites Only</div>
+            </div>
+        </section>
+
+        <section class="vault-container-card">
+            <div class="card-section-title">📁 Secured Logs</div>
+            <div id="logsContainerGrid"></div>
+        </section>
+    </main>
+
+    <!-- SYSTEM EXPANSION ENGINE OVERLAYS -->
+    <div class="zoom-lightbox-overlay" id="zoomLightbox" onclick="Actions.closeZoom()">
+        <div class="zoom-content-card" onclick="event.stopPropagation()">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:1.5rem;">
+                <div id="zoomTitle" class="zoom-card-title"></div>
+                <button class="circle-action-btn" onclick="Actions.closeZoom()" style="width:36px; height:34px;">✕</button>
+            </div>
+            <div id="zoomBody" class="zoom-card-body"></div>
+        </div>
+    </div>
+
+    <div class="overlay-shield" id="modalOverlaySystem" onclick="UIController.closeModal()">
+        <div class="popup-modal" id="modalContentBlock" onclick="event.stopPropagation()"></div>
+    </div>
+
+    <!-- THEME-MATCHED TOAST NOTIFICATION DECK LAYER -->
+    <div class="save-success-toast" id="saveSuccessToast">
+        <svg id="toastIconSlot" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+        <span id="toastTextSlot">Saved 👍</span>
+    </div>
+
+    <script>
+        let vaultCache = [];
+        let activeNodeId = null;
+        let currentFilterViewMode = 'all';
+        let currentInputFormatMode = 'para';
+        let retroAudioSystemEnabled = true;
+
+        // OFFLINE CAPABILITY REGISTRATION (INJECTING OFFLINE CACHE CAPABILITIES USING BLOB SIMULATION)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                const swCode = `
+                    const CACHE_NAME = 'blank-canva-cache-v1';
+                    self.addEventListener('install', e => self.skipWaiting());
+                    self.addEventListener('activate', e => e.waitUntil(clients.claim()));
+                    self.addEventListener('fetch', e => { e.respondWith(fetch(e.request).catch(() => caches.match(e.request))); });
+                `;
+                const blob = new Blob([swCode], { type: 'application/javascript' });
+                const swUrl = URL.createObjectURL(blob);
+                navigator.serviceWorker.register(swUrl).catch(err => console.log('SW registration skipped container context.'));
+            });
+        }
+
+        const AudioEngine = {
+            init() {
+                const state = localStorage.getItem('retro_audio_on');
+                if (state === 'false') {
+                    retroAudioSystemEnabled = false;
+                    document.getElementById('retroAudioStateCheckbox').checked = false;
+                }
+            },
+            toggleAudioSystemState() {
+                retroAudioSystemEnabled = document.getElementById('retroAudioStateCheckbox').checked;
+                localStorage.setItem('retro_audio_on', retroAudioSystemEnabled);
+            },
+            playTypewriterClick() {
+                if (!retroAudioSystemEnabled) return;
+                try {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    if (!AudioContext) return;
+                    const ctx = new AudioContext();
+                    const bufferSize = ctx.sampleRate * 0.04; 
+                    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    
+                    for (let i = 0; i < bufferSize; i++) { data[i] = Math.random() * 2 - 1; }
+                    
+                    const noiseSource = ctx.createBufferSource();
+                    noiseSource.buffer = buffer;
+                    const bandpassFilter = ctx.createBiquadFilter();
+                    bandpassFilter.type = 'bandpass';
+                    bandpassFilter.frequency.value = 1400; 
+                    bandpassFilter.Q.value = 6;
+                    
+                    const ampGain = ctx.createGain();
+                    ampGain.gain.setValueAtTime(0.12, ctx.currentTime);
+                    ampGain.gain.exponentialRampToValueAtTime(0.005, ctx.currentTime + 0.035);
+                    
+                    noiseSource.connect(bandpassFilter);
+                    bandpassFilter.connect(ampGain);
+                    ampGain.connect(ctx.destination);
+                    noiseSource.start();
+                } catch (e) { console.log("Audio safe context block."); }
+            }
+        };
+
+        const DataStore = {
+            init() {
+                const raw = localStorage.getItem('mvp_notes_v8');
+                vaultCache = raw ? JSON.parse(raw) : [
+                    { id: '1', title: 'Aesthetic secure storage', content: '1) Welcome to your updated vault matrix.\n2) Smooth gaps configured perfectly.', pinned: false, favorite: false, stamp: Date.now() }
+                ];
+                this.save();
+            },
+            save() {
+                localStorage.setItem('mvp_notes_v8', JSON.stringify(vaultCache));
+                UIController.renderLogs();
+            }
+        };
+
+        const SecurityEngine = {
+            init() {
+                const isProtected = localStorage.getItem('site_pwd_enabled') === 'true';
+                const savedPassword = localStorage.getItem('site_pwd_value');
+                const lockOverlay = document.getElementById('siteLockOverlay');
+                
+                if (isProtected && savedPassword) {
+                    lockOverlay.style.display = 'flex';
+                    document.getElementById('sitePasswordCheckbox').checked = true;
+                    document.getElementById('pwdWrapperBlock').style.display = 'block';
+                    document.getElementById('pwdApplyOkBtn').style.display = 'block';
+                    document.getElementById('sitePasswordConfigField').value = savedPassword;
+                }
+            },
+            togglePasswordState() {
+                const isChecked = document.getElementById('sitePasswordCheckbox').checked;
+                const wrapper = document.getElementById('pwdWrapperBlock');
+                const okBtn = document.getElementById('pwdApplyOkBtn');
+                
+                if (isChecked) {
+                    wrapper.style.display = 'block';
+                    okBtn.style.display = 'block';
+                } else {
+                    wrapper.style.display = 'none';
+                    okBtn.style.display = 'none';
+                    document.getElementById('sitePasswordConfigField').value = '';
+                    localStorage.setItem('site_pwd_enabled', 'false');
+                    localStorage.removeItem('site_pwd_value');
+                    UIController.triggerToastNotification('Lock Screen Disabled!');
+                }
+            },
+            triggerPasswordCommit() {
+                const val = document.getElementById('sitePasswordConfigField').value.trim();
+                if (val) {
+                    localStorage.setItem('site_pwd_enabled', 'true');
+                    localStorage.setItem('site_pwd_value', val);
+                    UIController.triggerToastNotification('Password Updated!');
+                } else {
+                    document.getElementById('sitePasswordCheckbox').checked = false;
+                    this.togglePasswordState();
+                }
+            },
+            toggleConfigPasswordVisibility() {
+                const input = document.getElementById('sitePasswordConfigField');
+                const icon = document.getElementById('configEyeIcon');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.innerHTML = `<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0-4.5C7 2.5 2.73 5.61 1 10c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 22c-5 0-9.27-3.11-11-7.5 1.73-4.39 6-7.5 11-7.5s9.27 3.11 11 7.5c-1.73 4.39-6 7.5-11 7.5z"/>`;
+                } else {
+                    input.type = 'password';
+                    icon.innerHTML = `<path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>`;
+                }
+            },
+            toggleGatekeeperVisibility() {
+                const input = document.getElementById('gatekeeperPasswordInput');
+                const icon = document.getElementById('gatekeeperEyeIcon');
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.innerHTML = `<path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zm0-4.5C7 2.5 2.73 5.61 1 10c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 22c-5 0-9.27-3.11-11-7.5 1.73-4.39 6-7.5 11-7.5s9.27 3.11 11 7.5c-1.73 4.39-6 7.5-11 7.5z"/>`;
+                } else {
+                    input.type = 'password';
+                    icon.innerHTML = `<path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/>`;
+                }
+            },
+            unlockSite() {
+                const entered = document.getElementById('gatekeeperPasswordInput').value.trim();
+                const actual = localStorage.getItem('site_pwd_value');
+                if (entered === actual) { document.getElementById('siteLockOverlay').style.display = 'none'; }
+                else { alert('Incorrect Vault PIN code matrix!'); }
+            }
+        };
+
+        const InputEngine = {
+            setFormat(mode) {
+                currentInputFormatMode = mode;
+                document.getElementById('toolParaBtn').classList.toggle('active', mode === 'para');
+                document.getElementById('toolListBtn').classList.toggle('active', mode === 'list');
+                const textarea = document.getElementById('entryThoughtsField');
+                if (mode === 'list' && !textarea.value.trim()) { textarea.value = "1) "; }
+                textarea.focus();
+            },
+            handleKeydown(e) {
+                if (currentInputFormatMode !== 'list') return;
+                const textarea = e.target;
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    const text = textarea.value;
+                    const selStart = textarea.selectionStart;
+                    const lines = text.substring(0, selStart).split('\n');
+                    const lastLine = lines[lines.length - 1];
+                    const match = lastLine.match(/^(\d+)\)\s*/);
+                    if (match) {
+                        const nextNum = parseInt(match[1]) + 1;
+                        const insertText = `\n${nextNum}) `;
+                        textarea.value = text.substring(0, selStart) + insertText + text.substring(textarea.selectionEnd);
+                        textarea.selectionStart = textarea.selectionEnd = selStart + insertText.length;
+                    } else {
+                        textarea.value = text.substring(0, selStart) + "\n1) " + text.substring(textarea.selectionEnd);
+                        textarea.selectionStart = textarea.selectionEnd = selStart + 4;
+                    }
+                    InputEngine.autoGrow(textarea);
+                }
+            },
+            autoGrow(element) {
+                element.style.height = "auto";
+                element.style.height = element.scrollHeight + "px";
+            }
+        };
+
+        const UIController = {
+            renderLogs() {
+                const targetBox = document.getElementById('logsContainerGrid');
+                const filterText = document.getElementById('searchFilterField').value.toLowerCase().trim();
+                targetBox.innerHTML = '';
+
+                let list = [...vaultCache].sort((a, b) => {
+                    if (a.pinned && !b.pinned) return -1;
+                    if (!a.pinned && b.pinned) return 1;
+                    return b.stamp - a.stamp;
+                });
+
+                if (currentFilterViewMode === 'fav') { list = list.filter(item => item.favorite === true); }
+                if (filterText) { list = list.filter(item => item.title.toLowerCase().includes(filterText)); }
+                if (list.length === 0) {
+                    targetBox.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:2rem;">No logs discovered here.</p>`;
+                    return;
+                }
+
+                list.forEach(node => {
+                    const div = document.createElement('div');
+                    div.className = `secured-log-item ${node.pinned ? 'pinned-active' : ''}`;
+                    div.innerHTML = `
+                        <div class="log-item-header">
+                            <div class="log-title-flex"><strong>${this.escape(node.title)}</strong></div>
+                            <div class="top-inline-actions">
+                                <button class="inline-mini-btn" onclick="Actions.openRename('${node.id}')">
+                                    <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.39-.39-1.02-.39-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>
+                                    Rename
+                                </button>
+                                <button class="inline-mini-btn" style="color:#f43f5e;" onclick="Actions.openDeletePopup('${node.id}')">
+                                    <svg viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H4v2h15V4z"/></svg>
+                                    Delete
+                                </button>
+                            </div>
+                        </div>
+                        <div class="log-item-body">${this.escape(node.content)}</div>
+                        <div class="bottom-action-bar">
+                            <button class="inline-mini-btn" style="background:var(--primary); color:white; border:none; padding:0.5rem 0.9rem;" title="View Big Size" onclick="Actions.zoomView('${node.id}')">
+                                <svg viewBox="0 0 24 24" style="width:17px; height:17px;"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14zM10 7H9v2H7v1h2v2h1v-2h2V9h-2V7z"/></svg>
+                            </button>
+                            <button class="inline-mini-btn ${node.favorite ? 'fav-active-color' : ''}" onclick="Actions.toggleFav('${node.id}')">
+                                <svg viewBox="0 0 24 24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                                ${node.favorite ? 'Favorited' : 'Add Favorite'}
+                            </button>
+                            <button class="inline-mini-btn ${node.pinned ? 'pin-active-color' : ''}" onclick="Actions.togglePin('${node.id}')">
+                                <svg viewBox="0 0 24 24"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/></svg>
+                                ${node.pinned ? 'Pinned 📌' : 'Pin'}
+                            </button>
+                            <button class="inline-mini-btn" onclick="Actions.copyThougtsLayer('${node.id}')">
+                                <svg viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+                                Copy
+                            </button>
+                            <button class="inline-mini-btn" onclick="Actions.edit('${node.id}')">
+                                <svg viewBox="0 0 24 24"><path d="M14.06 9.02l.92.92L5.92 19H5v-.92l9.06-9.06M17.66 3c-.25 0-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41l-2.34-2.34c-.2-.2-.45-.29-.71-.29zm-3.6 3.19L3 17.25V21h3.75L17.81 9.94l-3.75-3.75z"/></svg>
+                                Edit Text
+                            </button>
+                        </div>
+                    `;
+                    targetBox.appendChild(div);
+                });
+            },
+            openCustomPopup(title, description) {
+                const contentBlock = document.getElementById('modalContentBlock');
+                contentBlock.innerHTML = `
+                    <div style="text-align:center; padding:10px;">
+                        <div style="font-size:3rem; margin-bottom:10px;">⚠️</div>
+                        <h3 style="color:var(--primary); font-size:1.4rem; font-weight:700; margin-bottom:10px;">${title}</h3>
+                        <p style="color:var(--text-muted); font-size:0.95rem; margin-bottom:20px; line-height:1.5;">${description}</p>
+                        <button class="magic-pill-btn" style="width:120px;" onclick="UIController.closeModal()">OK</button>
+                    </div>
+                `;
+                this.openModalShell();
+            },
+            
+            /* DYNAMIC MULTI-THEME CAPABLE 2 SECONDS TOAST ENGINE CONTEXT */
+            triggerToastNotification(text) {
+                const toast = document.getElementById('saveSuccessToast');
+                const textSlot = document.getElementById('toastTextSlot');
+                const iconSlot = document.getElementById('toastIconSlot');
+                
+                textSlot.innerText = text;
+                if (text.includes('Copied')) {
+                    iconSlot.innerHTML = `<path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path><rect x="8" y="2" width="8" height="4" rx="1" ry="1"></rect>`;
+                } else if (text.includes('Pinned') || text.includes('Unpinned')) {
+                    iconSlot.innerHTML = `<path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"></path>`;
+                } else {
+                    iconSlot.innerHTML = `<polyline points="20 6 9 17 4 12"></polyline>`;
+                }
+                
+                toast.classList.add('show-toast');
+                setTimeout(() => { toast.classList.remove('show-toast'); }, 2000);
+            },
+            openModalShell() {
+                const shell = document.getElementById('modalOverlaySystem');
+                shell.style.display = 'flex';
+                setTimeout(() => shell.classList.add('active'), 10);
+            },
+            closeModal() {
+                const shell = document.getElementById('modalOverlaySystem');
+                shell.classList.remove('active');
+                setTimeout(() => shell.style.display = 'none', 200);
+            },
+            escape(str) { const d = document.createElement('div'); d.innerText = str; return d.innerHTML; }
+        };
+
+        const Actions = {
+            zoomView(id) {
+                const item = vaultCache.find(n => n.id === id);
+                if (item) {
+                    document.getElementById('zoomTitle').innerText = item.title;
+                    document.getElementById('zoomBody').innerText = item.content;
+                    document.getElementById('zoomLightbox').classList.add('active');
+                }
+            },
+            closeZoom() { document.getElementById('zoomLightbox').classList.remove('active'); },
+            togglePin(id) {
+                let statusMessage = "Pinned 📌";
+                vaultCache = vaultCache.map(n => {
+                    if (n.id === id) {
+                        if (n.pinned) statusMessage = "Unpinned 🔓";
+                        return { ...n, pinned: !n.pinned, stamp: Date.now() };
+                    }
+                    return n;
+                });
+                DataStore.save();
+                UIController.triggerToastNotification(statusMessage);
+            },
+            toggleFav(id) {
+                vaultCache = vaultCache.map(n => n.id === id ? { ...n, favorite: !n.favorite } : n);
+                DataStore.save();
+            },
+            openRename(id) {
+                activeNodeId = id;
+                const item = vaultCache.find(n => n.id === id);
+                if (!item) return;
+                document.getElementById('modalContentBlock').innerHTML = `
+                    <h3 style="margin-bottom:1.25rem; color:var(--primary); font-weight:700;">🏷️ Quick Rename</h3>
+                    <input type="text" id="renameInputField" class="input-element-box" value="${UIController.escape(item.title)}">
+                    <div style="display:flex; gap:0.6rem; justify-content:flex-end;">
+                        <button class="inline-mini-btn" style="padding:0.5rem 1rem;" onclick="UIController.closeModal()">Cancel</button>
+                        <button class="magic-pill-btn" style="width:auto; padding:0.5rem 1.25rem;" onclick="Actions.submitRename()">Update</button>
+                    </div>
+                `;
+                UIController.openModalShell();
+            },
+            submitRename() {
+                const val = document.getElementById('renameInputField').value.trim();
+                if (!val) return;
+                vaultCache = vaultCache.map(n => n.id === activeNodeId ? { ...n, title: val } : n);
+                DataStore.save();
+                UIController.closeModal();
+            },
+            openDeletePopup(id) {
+                activeNodeId = id;
+                const item = vaultCache.find(n => n.id === id);
+                if (!item) return;
+                document.getElementById('modalContentBlock').innerHTML = `
+                    <h3 style="margin-bottom:1rem; color:#f43f5e; font-weight:700;">🗑️ Confirm Delete</h3>
+                    <p style="font-size:0.95rem; color:var(--text-muted); margin-bottom:1.5rem;">Are you sure you want to permanently clear "<strong>${UIController.escape(item.title)}</strong>"?</p>
+                    <div style="display:flex; gap:0.6rem; justify-content:flex-end;">
+                        <button class="inline-mini-btn" style="padding:0.5rem 1rem;" onclick="UIController.closeModal()">Cancel</button>
+                        <button class="magic-pill-btn" style="width:auto; padding:0.5rem 1.25rem; background-color:#f43f5e;" onclick="Actions.submitDelete()">Yes, Delete</button>
+                    </div>
+                `;
+                UIController.openModalShell();
+            },
+            submitDelete() {
+                vaultCache = vaultCache.filter(n => n.id !== activeNodeId);
+                DataStore.save();
+                UIController.closeModal();
+            },
+            copyThougtsLayer(id) {
+                const item = vaultCache.find(n => n.id === id);
+                if (!item) return;
+                navigator.clipboard.writeText(item.content);
+                UIController.triggerToastNotification('Copied 👍');
+            },
+            edit(id) {
+                const item = vaultCache.find(n => n.id === id);
+                if (item) {
+                    document.getElementById('entryTargetId').value = item.id;
+                    document.getElementById('entryTitleField').value = item.title;
+                    const textarea = document.getElementById('entryThoughtsField');
+                    textarea.value = item.content;
+                    if (item.content.trim().match(/^\d+\)/)) { InputEngine.setFormat('list'); } else { InputEngine.setFormat('para'); }
+                    InputEngine.autoGrow(textarea);
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+        };
+
+        const Engine = {
+            setFilterMode(mode) {
+                currentFilterViewMode = mode;
+                document.getElementById('filterAllChip').classList.toggle('active', mode === 'all');
+                document.getElementById('filterFavChip').classList.toggle('active', mode === 'fav');
+                UIController.renderLogs();
+            }
+        };
+
+        const CoreSettings = {
+            applyScheme(scheme) {
+                document.documentElement.setAttribute('data-scheme', scheme);
+                localStorage.setItem('mvp_scheme_v8', scheme);
+                document.getElementById('schemeToggleBtn').innerText = scheme === 'dark' ? '☀️' : '🌙';
+            },
+            applyTheme(theme) {
+                document.documentElement.setAttribute('data-theme', theme);
+                localStorage.setItem('mvp_theme_v8', theme);
+                document.querySelectorAll('.theme-swatch').forEach(s => { s.classList.toggle('active', s.getAttribute('data-theme-opt') === theme); });
+            },
+            applyFont(font) {
+                document.documentElement.setAttribute('data-font-family', font);
+                localStorage.setItem('mvp_font_v8', font);
+                document.querySelectorAll('.font-swatch').forEach(s => { s.classList.toggle('active', s.getAttribute('data-font-opt') === font); });
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            DataStore.init();
+            SecurityEngine.init();
+            AudioEngine.init();
+            
+            CoreSettings.applyScheme(localStorage.getItem('mvp_scheme_v8') || 'light');
+            CoreSettings.applyTheme(localStorage.getItem('mvp_theme_v8') || 'pink');
+            CoreSettings.applyFont(localStorage.getItem('mvp_font_v8') || 'fredoka');
+
+            const thoughtsArea = document.getElementById('entryThoughtsField');
+            thoughtsArea.addEventListener('input', (e) => InputEngine.autoGrow(e.target));
+            thoughtsArea.addEventListener('keydown', (e) => InputEngine.handleKeydown(e));
+
+            document.getElementById('openDrawerBtn').addEventListener('click', () => document.getElementById('sideMenuDrawer').classList.add('active'));
+            document.getElementById('closeDrawerBtn').addEventListener('click', () => document.getElementById('sideMenuDrawer').classList.remove('active'));
+            document.getElementById('schemeToggleBtn').addEventListener('click', () => {
+                const current = document.documentElement.getAttribute('data-scheme');
+                CoreSettings.applyScheme(current === 'dark' ? 'light' : 'dark');
+            });
+
+            document.querySelectorAll('.theme-swatch').forEach(swatch => {
+                swatch.addEventListener('click', () => CoreSettings.applyTheme(swatch.getAttribute('data-theme-opt')));
+            });
+            document.querySelectorAll('.font-swatch').forEach(swatch => {
+                swatch.addEventListener('click', () => CoreSettings.applyFont(swatch.getAttribute('data-font-opt')));
+            });
+
+            document.getElementById('searchFilterField').addEventListener('input', () => UIController.renderLogs());
+
+            document.getElementById('saveVaultBtn').addEventListener('click', () => {
+                const title = document.getElementById('entryTitleField').value.trim();
+                const content = thoughtsArea.value.trim();
+                const tId = document.getElementById('entryTargetId').value;
+
+                if (!title) {
+                    UIController.openCustomPopup('Enter your title', 'Thoughts-ai save seiya thodanguvatharku munnadi oru azhagana title-ai enter seiyavum.');
+                    return;
+                }
+                if (!content) {
+                    alert('Thoughts input field cannot be blank.');
+                    return;
+                }
+
+                if (tId) {
+                    vaultCache = vaultCache.map(n => n.id === tId ? { ...n, title, content } : n);
+                    document.getElementById('entryTargetId').value = '';
+                    document.getElementById('saveVaultBtn').innerText = 'Save to Vault';
+                } else {
+                    vaultCache.unshift({ id: 'id_' + Date.now(), title, content, pinned: false, favorite: false, stamp: Date.now() });
+                }
+
+                document.getElementById('vaultInputForm').reset();
+                thoughtsArea.style.height = "110px"; 
+                InputEngine.setFormat('para');
+                DataStore.save();
+                UIController.triggerToastNotification('Saved 👍');
+            });
+        });
+    </script>
+</body>
+</html>
